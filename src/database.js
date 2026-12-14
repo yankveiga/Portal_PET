@@ -1524,12 +1524,14 @@ function mapReportWeekGoal(row) {
     completed_late: Boolean(row.completed_late),
     created_at: row.created_at || null,
     updated_at: row.updated_at || null,
-    project: {
+    project: row.project_id
+    ? {
       id: row.project_id,
       name: row.project_name,
       logo: row.project_logo || null,
       primary_color: normalizeProjectColor(row.project_primary_color),
-    },
+    }
+    : null,
     member: {
       id: row.member_id,
       name: row.member_name,
